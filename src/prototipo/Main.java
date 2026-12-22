@@ -1,6 +1,7 @@
 package prototipo;
 
 import java.sql.Connection;
+import java.util.concurrent.CountDownLatch;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -13,6 +14,10 @@ import prototipo.view.UiTheme;
 public class Main {
 
     public static void main(String[] args) {
+        // SwingWorker usa hilos daemon: sin este bloqueo la JVM puede terminar
+        // antes de que se muestre la ventana de acceso mientras se valida la BD.
+        CountDownLatch inicializacion = new CountDownLatch(1);
+
         SwingUtilities.invokeLater(() -> {
             configureLookAndFeel();
 
@@ -26,7 +31,10 @@ public class Main {
                         }
                         return new SistemaModel();
                     },
-                    modelo -> new AppController(modelo).start(),
+                    modelo -> {
+                        new AppController(modelo).start();
+                        inicializacion.countDown();
+                    },
                     error -> {
                         error.printStackTrace();
                         JOptionPane.showMessageDialog(
@@ -35,10 +43,17 @@ public class Main {
                                 "Error de inicio",
                                 JOptionPane.ERROR_MESSAGE
                         );
+                        inicializacion.countDown();
                         System.exit(1);
                     }
             );
         });
+
+        try {
+            inicializacion.await();
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private static void configureLookAndFeel() {
