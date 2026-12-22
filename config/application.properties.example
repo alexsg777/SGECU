@@ -1,0 +1,24 @@
+# Plantilla de configuración del SGECU.
+#
+# Uso:
+#   1. Copie este archivo como config/application.properties.
+#   2. Reemplace los marcadores por valores reales de su entorno.
+#   3. No versione config/application.properties (ya está ignorado por Git).
+#
+# Prioridad de configuración en la aplicación:
+#   1. Propiedades del sistema (-Dsgecu.db.url=...)
+#   2. Variables de entorno (SGECU_DB_URL, SGECU_DB_USER, SGECU_DB_PASSWORD, ...)
+#   3. Este archivo
+#   4. Valores por defecto sin credenciales reales
+
+# Seguridad: no use root sin contrasena en instalaciones reales; cree una cuenta
+# dedicada con permisos minimos sobre la base de datos (vea database/README.md).
+
+# JDBC de MariaDB (validado con MariaDB 12.3.3)
+sgecu.db.url=jdbc:mysql://localhost:3306/sgecu
+sgecu.db.user=USUARIO_BD
+sgecu.db.password=CONTRASENA_BD
+sgecu.db.name=sgecu
+
+# Directorio donde se guardan los respaldos .sql
+sgecu.respaldos.dir=C:/SGECU/Respaldos

@@ -1,0 +1,28 @@
+# Salidas de compilación y artefactos generados
+/build/
+/dist/*
+!/dist/script.iss
+/tmp/
+/reportes_pdf/
+/nbproject/private/
+*.class
+*.log
+*.tmp
+
+# Configuración local con posibles credenciales reales
+/config/application.properties
+*.cnf
+
+# Respaldo original con datos personales y contraseñas en texto plano:
+# nunca debe publicarse; usar database/schema.sql y database/seed.sql
+/SGECU_20260901_1857.sql
+
+# Directorio de pruebas vacío / sin contenido de aplicación
+/test/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Nota: los JAR de terceros necesarios para compilar se versionan en /lib.
